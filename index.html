@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Sky Glass</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Splash / Loading -->
+  <div id="splash" class="screen active">
+    <div class="splash-logo">
+      <div class="logo-text">
+        <span class="sky">sky</span>
+        <span class="glass">GLASS</span>
+      </div>
+      <div class="splash-sub">Loading…</div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app" class="screen">
+    <!-- Top Navigation -->
+    <header id="topbar">
+      <div class="logo-small">
+        <span class="sky">sky</span><span class="glass">GLASS</span>
+      </div>
+      <nav id="main-nav">
+        <button class="nav-btn active" data-section="home" tabindex="0">Home</button>
+        <button class="nav-btn" data-section="tv" tabindex="0">TV</button>
+        <button class="nav-btn" data-section="movies" tabindex="0">Movies</button>
+        <button class="nav-btn" data-section="vod" tabindex="0">Video on Demand</button>
+        <button class="nav-btn" data-section="favourites" tabindex="0">Favourites</button>
+        <button class="nav-btn" id="btn-febbox" tabindex="0">FebBox</button>
+      </nav>
+      <div class="top-actions">
+        <button id="btn-search" class="icon-btn" tabindex="0" title="Search">🔍</button>
+        <button id="btn-settings" class="icon-btn" tabindex="0" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <main id="content">
+      <!-- Home / Continue Watching -->
+      <section id="section-home" class="section active">
+        <div class="row" id="row-continue">
+          <h2 class="row-title">Continue Watching</h2>
+          <div class="row-cards" id="continue-cards"></div>
+        </div>
+        <div class="row" id="row-tv-preview">
+          <h2 class="row-title">TV</h2>
+          <div class="row-cards" id="tv-preview-cards"></div>
+        </div>
+        <div class="row" id="row-movies-preview">
+          <h2 class="row-title">Movies</h2>
+          <div class="row-cards" id="movies-preview-cards"></div>
+        </div>
+      </section>
+
+      <!-- TV -->
+      <section id="section-tv" class="section">
+        <div class="section-header">
+          <h1>TV <span class="badge">UK HD</span></h1>
+          <div id="epg-now-next" class="epg-box hidden">
+            <div class="epg-now"><span class="label">NOW</span> <span id="epg-now-title">—</span></div>
+            <div class="epg-next"><span class="label">NEXT</span> <span id="epg-next-title">—</span></div>
+          </div>
+        </div>
+        <div id="tv-list" class="card-grid"></div>
+      </section>
+
+      <!-- Movies -->
+      <section id="section-movies" class="section">
+        <div class="section-header">
+          <h1>Movies</h1>
+        </div>
+        <div id="movies-list" class="card-grid"></div>
+      </section>
+
+      <!-- VOD -->
+      <section id="section-vod" class="section">
+        <div class="section-header">
+          <h1>Video on Demand</h1>
+        </div>
+        <div class="row" id="row-vod-au">
+          <h2 class="row-title">Australian <span class="badge">Nine · Ten</span></h2>
+          <div class="row-cards" id="vod-au-cards"></div>
+        </div>
+        <div class="section-header" style="margin-top:28px">
+          <h2>All VOD</h2>
+        </div>
+        <div id="vod-list" class="card-grid"></div>
+      </section>
+
+      <!-- Favourites -->
+      <section id="section-favourites" class="section">
+        <div class="section-header">
+          <h1>Favourites</h1>
+        </div>
+        <div id="favourites-list" class="card-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Search Overlay -->
+  <div id="search-overlay" class="overlay">
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Search channels, movies, shows…" tabindex="0">
+      <button id="search-close" class="icon-btn" tabindex="0">✕</button>
+    </div>
+    <div id="search-results" class="card-grid"></div>
+  </div>
+
+  <!-- Settings Overlay -->
+  <div id="settings-overlay" class="overlay">
+    <div class="settings-panel">
+      <h2>Settings</h2>
+
+      <div class="setting-group">
+        <label>Login Method</label>
+        <div class="toggle-row">
+          <button class="toggle-btn active" data-login="m3u" tabindex="0">M3U URL</button>
+          <button class="toggle-btn" data-login="xtream" tabindex="0">Xtream Codes</button>
+        </div>
+      </div>
+
+      <div id="m3u-fields" class="login-fields">
+        <label>M3U Playlist URL</label>
+        <input type="text" id="input-m3u" placeholder="http://…" tabindex="0">
+        <label>EPG URL (optional)</label>
+        <input type="text" id="input-epg" placeholder="http://…xml" tabindex="0">
+      </div>
+
+      <div id="xtream-fields" class="login-fields hidden">
+        <label>Server URL</label>
+        <input type="text" id="input-server" placeholder="http://server:port" tabindex="0">
+        <label>Username</label>
+        <input type="text" id="input-user" tabindex="0">
+        <label>Password</label>
+        <input type="password" id="input-pass" tabindex="0">
+      </div>
+
+      <div class="setting-group">
+        <label>View Mode</label>
+        <div class="toggle-row">
+          <button class="toggle-btn active" data-view="cards" tabindex="0">Cards</button>
+          <button class="toggle-btn" data-view="list" tabindex="0">Simple List</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <label>Cloudflare Worker URL (required)</label>
+        <input type="text" id="input-worker" placeholder="https://your-worker.yourname.workers.dev" tabindex="0">
+      </div>
+
+      <div class="setting-group">
+        <label>Start Delay (ms)</label>
+        <input type="number" id="input-buffer" value="800" min="0" max="3000" step="100" tabindex="0">
+      </div>
+
+      <div class="settings-actions">
+        <button id="btn-save-settings" class="primary-btn" tabindex="0">Save & Reload</button>
+        <button id="btn-clear-continue" class="secondary-btn" tabindex="0">Clear Continue Watching</button>
+        <button id="btn-clear-favs" class="secondary-btn" tabindex="0">Clear Favourites</button>
+        <button id="btn-close-settings" class="secondary-btn" tabindex="0">Close</button>
+      </div>
+
+      <div class="about">Sky Glass Hybrid v1.0 • Server-side filtering for LG B7</div>
+    </div>
+  </div>
+
+  <!-- Player -->
+  <div id="player-screen" class="screen">
+    <video id="video" autoplay></video>
+    <div id="player-ui">
+      <div id="player-info">
+        <div id="player-title"></div>
+        <div id="player-meta"></div>
+      </div>
+      <div id="player-controls">
+        <button id="btn-fav" class="icon-btn" tabindex="0">☆</button>
+        <button id="btn-back" class="icon-btn" tabindex="0">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/playlist.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
